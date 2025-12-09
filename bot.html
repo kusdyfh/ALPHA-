@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALPHA BOT - محرك البوت</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="15" stroke="#00C48C" stroke-width="2"/>
+                        <path d="M12 10L20 16L12 22V10Z" fill="#00C48C"/>
+                    </svg>
+                </div>
+                <h1>ALPHA BOT</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link" data-lang-key="nav_home">الرئيسية</a>
+                <a href="bot.html" class="nav-link active" data-lang-key="nav_bot">محرك البوت</a>
+                <a href="history.html" class="nav-link" data-lang-key="nav_history">سجل التداول</a>
+                <div class="language-switcher" style="display: none;">
+                    <button class="lang-btn" data-lang="ar">AR</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <!-- رأس الصفحة -->
+            <section class="page-header">
+                <h1 data-lang-key="bot_engine">محرك البوت الذكي</h1>
+                <p data-lang-key="bot_description">استخدم الذكاء الاصطناعي المتقدم لتحقيق أرباح مستمرة في الأسواق المالية</p>
+            </section>
+
+            <!-- رادار السوق -->
+            <section class="card">
+                <h2 data-lang-key="market_radar">رادار السوق AI</h2>
+                <div class="radar-stats">
+                    <div class="stat-item">
+                        <span class="stat-label" data-lang-key="market_trend">مؤشر اتجاه السوق</span>
+                        <span class="stat-value" id="marketTrend">+0.0%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label" data-lang-key="confidence_rate">نسبة الثقة</span>
+                        <span class="stat-value" id="confidenceRate">0%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label" data-lang-key="volume_movement">حركة الفوليوم</span>
+                        <span class="stat-value" id="volumeMovement">+0.0%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label" data-lang-key="active_coins">العملات النشطة</span>
+                        <span class="stat-value" id="activeCoins">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- تفاصيل التداول المختارة -->
+            <section class="card" id="tradingDetails" style="display: none;">
+                <h2 data-lang-key="plan_details">تفاصيل خطتك</h2>
+                <div class="radar-stats">
+                    <div class="stat-item">
+                        <span class="stat-label" data-lang-key="detail_capital">رأس المال</span>
+                        <span class="stat-value" id="detailCapital">$0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label" data-lang-key="detail_plan">الخطة</span>
+                        <span class="stat-value" id="detailPlan">غير محدد</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label" data-lang-key="detail_profit_type">نوع الأرباح</span>
+                        <span class="stat-value" id="detailProfitType">يومية</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- التحقق من الرصيد -->
+            <section class="card" id="balanceCheck" style="display: none;">
+                <h2 data-lang-key="balance_check">التحقق من الرصيد</h2>
+                <p><span data-lang-key="required_capital">الرصيد المطلوب لخطتك:</span> <strong id="requiredCapital">$0</strong></p>
+                <p><span data-lang-key="current_balance">رصيدك الحالي:</span> <strong id="currentBalanceBot">$0</strong></p>
+                <div class="check-status" id="checkStatus">
+                    <!-- سيتم تعبئتها عبر JS -->
+                </div>
+            </section>
+
+            <!-- خيارات الاستراتيجية -->
+            <section class="card">
+                <h2 data-lang-key="strategy_options">خيارات الاستراتيجية</h2>
+                <div class="strategies-grid">
+                    <div class="strategy-item" data-strategy="grid">
+                        <h3 data-lang-key="grid_strategy">تداول الشبكة - مناسب للأسواق الجانبية</h3>
+                    </div>
+                    <div class="strategy-item" data-strategy="dca">
+                        <h3 data-lang-key="dca_strategy">متوسط التكلفة بالدولار - تقليل المخاطر</h3>
+                    </div>
+                    <div class="strategy-item" data-strategy="scalping">
+                        <h3 data-lang-key="scalping_strategy">تداول سريع - أرباح صغيرة متكررة</h3>
+                    </div>
+                    <div class="strategy-item active-strategy" data-strategy="smart-ai">
+                        <h3 data-lang-key="smart_ai_strategy">الذكاء الاصطناعي - أفضل أداء</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- مستوى المخاطرة -->
+            <section class="card">
+                <h2 data-lang-key="risk_level">مستوى المخاطرة</h2>
+                <div class="risk-levels">
+                    <div class="risk-item low" data-risk="low">
+                        <h3 data-lang-key="low_risk">منخفض</h3>
+                        <p data-lang-key="low_risk_desc">مخاطرة منخفضة - أرباح متوسطة</p>
+                    </div>
+                    <div class="risk-item medium active-risk" data-risk="medium">
+                        <h3 data-lang-key="medium_risk">متوسط</h3>
+                        <p data-lang-key="medium_risk_desc">توازن بين المخاطرة والعائد</p>
+                    </div>
+                    <div class="risk-item high" data-risk="high">
+                        <h3 data-lang-key="high_risk">عالي</h3>
+                        <p data-lang-key="high_risk_desc">مخاطرة عالية - أرباح محتملة كبيرة</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- بدء التشغيل -->
+            <section class="card bot-control">
+                <button class="btn btn-primary btn-large" id="startBot" data-lang-key="start_bot">تشغيل البوت الآن 🚀</button>
+                <div class="bot-status" id="botStatus" data-lang-key="bot_stopped">البوت متوقف حالياً</div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

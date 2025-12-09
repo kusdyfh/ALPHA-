@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALPHA BOT - الرئيسية</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="15" stroke="#00C48C" stroke-width="2"/>
+                        <path d="M12 10L20 16L12 22V10Z" fill="#00C48C"/>
+                    </svg>
+                </div>
+                <h1>ALPHA BOT</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link active" data-lang-key="nav_home">الرئيسية</a>
+                <a href="bot.html" class="nav-link" data-lang-key="nav_bot">محرك البوت</a>
+                <a href="history.html" class="nav-link" data-lang-key="nav_history">سجل التداول</a>
+                <div class="language-switcher">
+                    <button class="lang-btn" data-lang="ar">AR</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <!-- بطاقة رصيد المحفظة -->
+            <section class="card wallet-card">
+                <div class="wallet-header">
+                    <h2 data-lang-key="wallet_balance">رصيد المحفظة</h2>
+                    <div class="wallet-actions">
+                        <button class="btn btn-secondary" data-lang-key="withdraw">سحب</button>
+                        <button class="btn btn-primary" id="depositBtn" data-lang-key="deposit">إيداع</button>
+                    </div>
+                </div>
+                <div class="wallet-balance">
+                    <span class="balance-amount" id="currentBalance">$0.00</span>
+                    <span class="balance-change positive" id="balanceChange">+0.0%</span>
+                </div>
+            </section>
+
+            <!-- بطاقة الأرباح اللحظية -->
+            <section class="card pnl-card">
+                <div class="pnl-header">
+                    <h2 data-lang-key="live_profit">الأرباح اللحظية</h2>
+                    <span class="pnl-amount positive" id="totalProfit">+$0.00</span>
+                </div>
+                <div class="live-profits-container">
+                    <div class="profits-scroll" id="profitsScroll">
+                        <!-- سيتم تعبئتها بالبيانات المتحركة عبر JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- توصيات البوت -->
+            <section class="card signals-card">
+                <h2 data-lang-key="bot_signals">توصيات البوت</h2>
+                <div class="signals-list">
+                    <div class="signal-item">
+                        <div class="signal-pair">
+                            <span class="pair-name">BTC/USDT</span>
+                            <span class="confidence positive">92%</span>
+                        </div>
+                        <div class="signal-direction up">↑</div>
+                    </div>
+                    <div class="signal-item">
+                        <div class="signal-pair">
+                            <span class="pair-name">ETH/USDT</span>
+                            <span class="confidence positive">87%</span>
+                        </div>
+                        <div class="signal-direction up">↑</div>
+                    </div>
+                    <div class="signal-item">
+                        <div class="signal-pair">
+                            <span class="pair-name">ADA/USDT</span>
+                            <span class="confidence negative">76%</span>
+                        </div>
+                        <div class="signal-direction down">↓</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- خطط التداول - القسم الرئيسي المعدل -->
+            <section class="card plans-card">
+                <h2 data-lang-key="trading_plans">خطط التداول</h2>
+                
+                <!-- إدخال رأس المال -->
+                <div class="capital-input-section">
+                    <label for="capitalAmount" class="capital-label" data-lang-key="enter_capital">أدخل رأس المال ($)</label>
+                    <div class="input-with-button">
+                        <input type="number" id="capitalAmount" class="capital-input" min="100" step="10" value="1000" placeholder="مثال: 1000">
+                        <span class="currency-symbol">USDT</span>
+                    </div>
+                    <div class="input-info" id="capitalInfo" data-lang-key="min_100_usdt">الحد الأدنى: 100 USDT</div>
+                </div>
+
+                <!-- خيار حساب الأرباح -->
+                <div class="profit-calculation-options">
+                    <div class="profit-option-group">
+                        <label class="profit-option-label">
+                            <input type="radio" name="profitType" value="daily" checked class="profit-option-input">
+                            <span class="profit-option-text" data-lang-key="daily_profit">الأرباح اليومية</span>
+                        </label>
+                        <label class="profit-option-label">
+                            <input type="radio" name="profitType" value="cumulative" class="profit-option-input">
+                            <span class="profit-option-text" data-lang-key="cumulative_profit">الأرباح التراكمية</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- شبكة الخطط المعدلة -->
+                <div class="plans-grid" id="plansGrid">
+                    <!-- العرض الأول -->
+                    <div class="plan-item special-offer-plan" data-plan="first-deposit" id="firstDepositPlan">
+                        <div class="plan-header">
+                            <h3 data-lang-key="days_15_offer">عرض الإيداع الأول – بونص 15 يوم</h3>
+                            <span class="plan-badge" data-lang-key="best_offer">الأفضل</span>
+                        </div>
+                        <div class="plan-daily" data-lang-key="first_deposit_bonus">بونص 20% للإيداع فوق 500 USDT</div>
+                        <div class="plan-profit-calc">
+                            <div class="profit-breakdown">
+                                <span data-lang-key="daily_profit">يومياً:</span>
+                                <span class="profit-amount" id="profitFirstDeposit">+$0.00</span>
+                            </div>
+                            <div class="total-profit-breakdown">
+                                <span data-lang-key="total_profit">الإجمالي:</span>
+                                <span class="total-profit-amount" id="totalProfitFirstDeposit">+$0.00</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline select-plan" data-lang-key="select_plan">اختيار الخطة</button>
+                    </div>
+                    
+                    <!-- العرض الجديد: بونص 20% لمدة 20 يوم -->
+                    <div class="plan-item special-offer-plan" data-plan="20d-bonus" id="20dayBonusPlan">
+                        <div class="plan-header">
+                            <h3 data-lang-key="20day_offer">عرض 20 يوم – بونص 20%</h3>
+                            <span class="plan-badge" data-lang-key="best_offer">الأفضل</span>
+                        </div>
+                        <div class="plan-daily" data-lang-key="20day_bonus">بونص 20% للإيداعات من 500 إلى 1000 USDT</div>
+                        <div class="plan-countdown" id="bonusCountdown">20:00:00:00</div>
+                        <div class="plan-profit-calc">
+                            <div class="profit-breakdown">
+                                <span data-lang-key="daily_profit">يومياً:</span>
+                                <span class="profit-amount" id="profit20Day">+$0.00</span>
+                            </div>
+                            <div class="total-profit-breakdown">
+                                <span data-lang-key="total_profit">الإجمالي:</span>
+                                <span class="total-profit-amount" id="totalProfit20Day">+$0.00</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline select-plan" data-lang-key="select_plan">اختيار الخطة</button>
+                    </div>
+                    
+                    <!-- خطة 3 أيام -->
+                    <div class="plan-item" data-plan="3d" data-daily-rate="1">
+                        <div class="plan-header">
+                            <h3 data-lang-key="plan_3d">3 أيام</h3>
+                            <span class="plan-rate">1% يومياً</span>
+                        </div>
+                        <div class="plan-profit-calc">
+                            <div class="profit-breakdown">
+                                <span data-lang-key="daily_profit">يومياً:</span>
+                                <span class="profit-amount" id="profit3d">+$0.00</span>
+                            </div>
+                            <div class="total-profit-breakdown">
+                                <span data-lang-key="total_profit">الإجمالي:</span>
+                                <span class="total-profit-amount" id="totalProfit3d">+$0.00</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline select-plan" data-lang-key="select_plan">اختيار الخطة</button>
+                    </div>
+                    
+                    <!-- خطة 7 أيام -->
+                    <div class="plan-item" data-plan="7d" data-daily-rate="1.5">
+                        <div class="plan-header">
+                            <h3 data-lang-key="plan_7d">7 أيام</h3>
+                            <span class="plan-rate">1.5% يومياً</span>
+                        </div>
+                        <div class="plan-profit-calc">
+                            <div class="profit-breakdown">
+                                <span data-lang-key="daily_profit">يومياً:</span>
+                                <span class="profit-amount" id="profit7d">+$0.00</span>
+                            </div>
+                            <div class="total-profit-breakdown">
+                                <span data-lang-key="total_profit">الإجمالي:</span>
+                                <span class="total-profit-amount" id="totalProfit7d">+$0.00</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline select-plan" data-lang-key="select_plan">اختيار الخطة</button>
+                    </div>
+                    
+                    <!-- خطة 30 يوم -->
+                    <div class="plan-item" data-plan="30d" data-daily-rate="2">
+                        <div class="plan-header">
+                            <h3 data-lang-key="plan_30d">30 يوم</h3>
+                            <span class="plan-rate">2% يومياً</span>
+                        </div>
+                        <div class="plan-profit-calc">
+                            <div class="profit-breakdown">
+                                <span data-lang-key="daily_profit">يومياً:</span>
+                                <span class="profit-amount" id="profit30d">+$0.00</span>
+                            </div>
+                            <div class="total-profit-breakdown">
+                                <span data-lang-key="total_profit">الإجمالي:</span>
+                                <span class="total-profit-amount" id="totalProfit30d">+$0.00</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline select-plan" data-lang-key="select_plan">اختيار الخطة</button>
+                    </div>
+                    
+                    <!-- خطة 60 يوم -->
+                    <div class="plan-item" data-plan="60d" data-daily-rate="3">
+                        <div class="plan-header">
+                            <h3 data-lang-key="plan_60d">60 يوم</h3>
+                            <span class="plan-rate">3% يومياً</span>
+                        </div>
+                        <div class="plan-profit-calc">
+                            <div class="profit-breakdown">
+                                <span data-lang-key="daily_profit">يومياً:</span>
+                                <span class="profit-amount" id="profit60d">+$0.00</span>
+                            </div>
+                            <div class="total-profit-breakdown">
+                                <span data-lang-key="total_profit">الإجمالي:</span>
+                                <span class="total-profit-amount" id="totalProfit60d">+$0.00</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline select-plan" data-lang-key="select_plan">اختيار الخطة</button>
+                    </div>
+                </div>
+                
+                <!-- ملخص الاختيار -->
+                <div class="plan-summary" id="planSummary" style="display: none;">
+                    <div class="summary-header">
+                        <h3 data-lang-key="selected_plan">الخطة المختارة</h3>
+                    </div>
+                    <div class="summary-content">
+                        <div class="summary-item">
+                            <span data-lang-key="capital">رأس المال:</span>
+                            <span class="summary-value" id="summaryCapital">$0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span data-lang-key="plan_name">الخطة:</span>
+                            <span class="summary-value" id="summaryPlan">غير محدد</span>
+                        </div>
+                        <div class="summary-item">
+                            <span data-lang-key="daily_rate">النسبة اليومية:</span>
+                            <span class="summary-value" id="summaryDailyRate">0%</span>
+                        </div>
+                        <div class="summary-item">
+                            <span data-lang-key="profit_type">نوع الأرباح:</span>
+                            <span class="summary-value" id="summaryProfitType">يومية</span>
+                        </div>
+                        <div class="summary-item total-profit-item">
+                            <span data-lang-key="expected_profit">الأرباح المتوقعة:</span>
+                            <span class="summary-value total-profit" id="summaryTotalProfit">+$0.00</span>
+                        </div>
+                        <div class="summary-actions">
+                            <button class="btn btn-primary" id="continueToBot" data-lang-key="continue_to_bot">المتابعة إلى محرك البوت</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- رسائل العرض المنتهي -->
+                <div class="offer-expired-message" id="offerExpiredMessage" style="display: none;">
+                    <p data-lang-key="first_deposit_ended">انتهى عرض الإيداع الأول.</p>
+                </div>
+            </section>
+
+            <!-- عرض خاص -->
+            <section class="card offer-card special-offer">
+                <div class="offer-content">
+                    <h2 data-lang-key="special_offer">عرض خاص محدود!</h2>
+                    <p data-lang-key="offer_description">خصم 20% على جميع الخطط لمدة محدودة:</p>
+                    <div class="countdown" id="countdown">15:00:00:00</div>
+                    <div class="offer-expired" id="offerExpired" style="display: none;">
+                        <span data-lang-key="offer_ended">انتهى العرض — سيتم إطلاق عرض جديد قريباً</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer style="text-align: center; padding: 20px; margin-top: 40px; border-top: 1px solid var(--border-light);">
+            <a href="privacy.html" style="color: var(--text-gray); text-decoration: none; font-size: 14px;">
+                Privacy Policy
+            </a>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

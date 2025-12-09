@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALPHA BOT - إيداع</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="15" stroke="#00C48C" stroke-width="2"/>
+                        <path d="M12 10L20 16L12 22V10Z" fill="#00C48C"/>
+                    </svg>
+                </div>
+                <h1>ALPHA BOT</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link" data-lang-key="nav_home">الرئيسية</a>
+                <a href="bot.html" class="nav-link" data-lang-key="nav_bot">محرك البوت</a>
+                <a href="history.html" class="nav-link" data-lang-key="nav_history">سجل التداول</a>
+                <div class="language-switcher" style="display: none;">
+                    <button class="lang-btn" data-lang="ar">AR</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <!-- رأس الصفحة -->
+            <section class="page-header">
+                <h1 data-lang-key="deposit_usdt">إيداع USDT عبر شبكة TRON (TRC20)</h1>
+                <p data-lang-key="deposit_description">أرسل USDT فقط إلى العنوان التالي عبر شبكة TRC20</p>
+            </section>
+
+            <!-- صندوق عنوان الإيداع -->
+            <section class="card deposit-card">
+                <h2 data-lang-key="deposit_address">عنوان الإيداع</h2>
+                <div class="address-container">
+                    <div class="address-box" id="depositAddress">
+                        TWTcBniEZh3CQg2fiLxknMu7nP1LF4gcW4
+                    </div>
+                    <button class="btn btn-secondary" id="copyAddress" data-lang-key="copy_address">
+                        نسخ العنوان
+                    </button>
+                </div>
+                
+                <!-- ملاحظات الإيداع -->
+                <div class="deposit-notes">
+                    <h3 data-lang-key="deposit_notes">ملاحظات هامة:</h3>
+                    <ul>
+                        <li data-lang-key="min_deposit">أقل مبلغ للإيداع: 100 USDT</li>
+                        <li data-lang-key="deposit_time">سيتم إضافة الرصيد خلال 3-5 دقائق</li>
+                        <li data-lang-key="network_warning">لا تقم بالإيداع من شبكة غير TRC20</li>
+                        <li data-lang-key="usdt_only">تأكد من إرسال USDT فقط</li>
+                        <li data-lang-key="deposit_warning">لن يتم قبول أي إيداع أقل من 100 USDT</li>
+                    </ul>
+                </div>
+                
+                <!-- زر تأكيد الإيداع -->
+                <div class="deposit-confirm">
+                    <button class="btn btn-primary btn-large" id="confirmDeposit" data-lang-key="confirm_deposit">
+                        تم الإيداع
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
